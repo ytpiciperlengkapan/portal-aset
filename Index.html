@@ -1,0 +1,278 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f8fafc; 
+      --surface: #ffffff;
+      --surface2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-faint: #94a3b8;
+      --primary-blue: #0070c0; 
+      --primary-red: #a80000;  
+      --primary-green: #25d366; 
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.01);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 0; 
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px; 
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .brand-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .logo-ici {
+      width: 56px; height: 56px; 
+      background: var(--primary-red);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-style: italic; font-size: 20px;
+      letter-spacing: -1px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(168,0,0,0.15);
+      flex-shrink: 0;
+    }
+    
+    .logo-ici::before { 
+      content: ''; position: absolute; background: var(--primary-red); 
+      width: 6px; height: 12px; top: 2px; right: -4px; transform: rotate(30deg); border-radius: 40%; 
+    }
+    .logo-ici::after { 
+      content: ''; position: absolute; background: var(--primary-red);
+      width: 8px; height: 8px; bottom: -1px; left: 8px; border-radius: 50% 0 50% 50%; 
+    }
+
+    .logo-ytp {
+      display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1;
+    }
+    .logo-ytp .line1 { font-weight: 700; font-size: 18px; color: #1e293b; letter-spacing: -0.5px; }
+    .logo-ytp .line2 { font-weight: 600; font-size: 19px; color: var(--primary-blue); letter-spacing: 0.5px; margin-top: -2px; }
+    .logo-ytp .tagline { font-size: 10px; font-weight: 600; font-style: italic; color: #64748b; margin-top: 2px; letter-spacing: 0.5px; }
+
+    .header { text-align: center; margin-bottom: 28px; padding: 0 10px; }
+    .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; color: #0f172a; }
+    .header p { font-size: 13px; color: var(--text-muted); }
+
+    .section { margin-bottom: 28px; }
+    .section-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .cards { 
+      display: flex;
+      flex-direction: column;
+      gap: 12px; 
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex; 
+      align-items: flex-start; 
+      gap: 14px;
+      text-decoration: none; 
+      color: inherit;
+      box-shadow: var(--shadow);
+      -webkit-tap-highlight-color: transparent; 
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+      background: #fafafa;
+    }
+    
+    .blue-group:active, .blue-group:hover { border-color: var(--primary-blue); }
+    .red-group:active, .red-group:hover { border-color: var(--primary-red); }
+    .green-group:active, .green-group:hover { border-color: var(--primary-green); }
+
+    .card-icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+    
+    .ic-blue  { background: #eff6ff; color: var(--primary-blue); }
+    .ic-red   { background: #fff1f1; color: var(--primary-red); }
+    .ic-green { background: #e8fbf0; color: var(--primary-green); }
+
+    .card-body { 
+      flex: 1; 
+      min-width: 0; 
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .card-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap; 
+    }
+
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .card-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+    .card-link-text { font-weight: 600; color: var(--primary-green); }
+
+    .card-badge {
+      font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--text-muted); background: var(--surface2);
+      white-space: nowrap;
+    }
+
+    .card-arrow { 
+      color: var(--text-faint); 
+      align-self: center; 
+      flex-shrink: 0;
+    }
+
+    .footer { text-align: center; margin-top: 32px; font-size: 11px; color: var(--text-muted); padding: 0 20px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="brand-container">
+    <div class="logo-ici">ICI</div>
+    <div class="logo-ytp">
+      <span class="line1">Tangan</span>
+      <span class="line2">Pengharapan</span>
+      <span class="tagline">Live a better life</span>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>Portal Manajemen Kendaraan & Aset</h1>
+    <p>Akses semua aplikasi peminjaman dan perbaikan resmi</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label" style="color: var(--primary-blue);">Peminjaman Mobil</div>
+    <div class="cards">
+      
+      <a class="card blue-group" href="https://script.google.com/macros/s/AKfycbxp1mWB1HSJ4tCkwjJvJg9zhLVJ_i9KgSv8zIXqHCPAP6B9PipsNn9SDz6L4FL6sTwuUg/exec" target="_blank" rel="noopener">
+        <div class="card-icon ic-blue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Aplikasi Peminjaman Mobil</span>
+            <span class="card-badge">Apps Script</span>
+          </div>
+          <div class="card-desc">Formulir online pengajuan penggunaan armada kendaraan operasional resmi.</div>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <a class="card blue-group" href="https://calendar.google.com/calendar/embed?src=94caffef14dc3a20ae17d9281d13f64cb62f4fe0503671a75ccda48441068f8a%40group.calendar.google.com&ctz=Asia%2FJakarta" target="_blank" rel="noopener">
+        <div class="card-icon ic-blue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Kalender Jadwal Peminjaman</span>
+            <span class="card-badge">Google Calendar</span>
+          </div>
+          <div class="card-desc">Pantau ketersediaan kendaraan dan jadwal pemakaian secara real-time.</div>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label" style="color: var(--primary-red);">Perbaikan Aset</div>
+    <div class="cards">
+      
+      <a class="card red-group" href="https://script.google.com/macros/s/AKfycbyZAjpiKQAm81X9XUdlGogFoLxvoVkDRa0N-4B0Z4gIByE5OUgOazHxUFkj600FKl1AdA/exec" target="_blank" rel="noopener">
+        <div class="card-icon ic-red">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Aplikasi Perbaikan Aset</span>
+            <span class="card-badge">Apps Script</span>
+          </div>
+          <div class="card-desc">Pelaporan kendala kerusakan fasilitas dan pengajuan perbaikan berkala.</div>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <a class="card red-group" href="https://calendar.google.com/calendar/embed?src=b4848f5fc4096c15e2e82dd58eb0f9530571572a8056671045f73d3a2cc18d09%40group.calendar.google.com&ctz=Asia%2FJakarta" target="_blank" rel="noopener">
+        <div class="card-icon ic-red">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Kalender Maintenance Aset</span>
+            <span class="card-badge">Google Calendar</span>
+          </div>
+          <div class="card-desc">Melihat riwayat servis berkala serta perencanaan pemeliharaan aset kantor.</div>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label" style="color: var(--primary-green);">Bantuan & Dukungan</div>
+    <div class="cards">
+      
+      <a class="card green-group" href="https://wa.me/6281280007504?text=Halo%20Admin%2C%20saya%20butuh%20bantuan%20terkait%20manajemen%20kendaraan%20atau%20aset." target="_blank" rel="noopener">
+        <div class="card-icon ic-green">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.975 14.061.949 11.519.949c-5.443 0-9.865 4.371-9.87 9.799a9.836 9.836 0 0 0 1.511 5.14L2.122 21.87l6.233-1.62c1.65.91 3.23 1.385 4.7 1.385zm10.974-7.415c-.29-.145-1.716-.838-1.981-.934-.266-.096-.46-.145-.653.145-.193.291-.748.934-.917 1.129-.169.193-.339.217-.629.072-.29-.145-1.224-.447-2.33-1.424-.86-.759-1.44-1.7-1.61-1.99-.169-.29-.018-.447.127-.591.131-.13.291-.339.436-.508.145-.169.193-.29.29-.484.096-.193.048-.363-.024-.508-.072-.145-.653-1.55-.895-2.13-.236-.566-.475-.49-.653-.498-.169-.008-.363-.01-.556-.01-.193 0-.508.072-.773.363-.266.291-1.015.981-1.015 2.394 0 1.412 1.038 2.775 1.182 2.969.145.193 2.044 3.097 4.95 4.33.692.293 1.232.468 1.654.6.696.22 1.329.19 1.83.115.558-.084 1.716-.694 1.958-1.363.242-.669.242-1.242.169-1.363-.071-.121-.266-.194-.556-.339z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Hubungi Admin</span>
+            <span class="card-badge" style="background-color: #e8fbf0; color: #1ebd5d; border-color: #c9f5db;">WhatsApp</span>
+          </div>
+          <div class="card-desc">Laporkan kendala sistem atau ajukan pertanyaan darurat langsung ke <span class="card-link-text">Admin</span></div>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Klik salah satu kartu di atas untuk membuka layanan di tab baru</p>
+  </div>
+
+</div>
+</body>
+</html>
