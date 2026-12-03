@@ -35,7 +35,6 @@
       line-height: 1.4;
     }
 
-    /* Lebar menyesuaikan: sempit di HP, lebih lebar di laptop */
     .container {
       width: 100%;
       max-width: 720px;
@@ -51,6 +50,9 @@
       gap: 18px;
       margin-bottom: 24px;
     }
+
+    .logo-img { height: 72px; max-width: 45%; width: auto; object-fit: contain; }
+    @media (max-width: 380px) { .logo-img { height: 58px; } }
 
     .logo-ici {
       width: 68px; height: 68px;
@@ -174,12 +176,8 @@
 <div class="container">
 
   <div class="brand-container">
-    <div class="logo-ici">ICI</div>
-    <div class="logo-ytp">
-      <span class="line1">Tangan</span>
-      <span class="line2">Pengharapan</span>
-      <span class="tagline">Live a better life</span>
-    </div>
+    <img class="logo-img" src="https://drive.google.com/thumbnail?id=1m9u6QCIZcb6bsvnOekJWloelD1nkPXAZ&sz=w400" alt="Logo ICI">
+    <img class="logo-img" src="https://drive.google.com/thumbnail?id=1cnUAC2gMK1l54OrK1-DAua9EfsiBx9Ru&sz=w400" alt="Logo YTP Tangan Pengharapan">
   </div>
 
   <div class="header">
@@ -209,7 +207,7 @@
     </div>
   </div>
 
-  <!-- ===== PEMAKAIAN RUANGAN (BARU, di antara Mobil dan Aset) ===== -->
+  <!-- ===== PEMAKAIAN RUANGAN ===== -->
   <div class="section">
     <div class="section-label" style="color: var(--primary-teal);">Pemakaian Ruangan</div>
     <div class="cards">
@@ -220,10 +218,24 @@
         </div>
         <div class="card-body">
           <div class="card-title-wrapper">
-            <span class="card-title">Ijin Pemakaian Ruangan</span>
+            <span class="card-title">Ijin Pemakaian Ruangan YTP</span>
             <span class="card-badge">Formulir Online</span>
           </div>
           <div class="card-desc">Ajukan ijin penggunaan ruangan YTP dengan mudah melalui formulir resmi.</div>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <a class="card teal-group" href="https://script.google.com/macros/s/AKfycbxqXmPSNrFr9VYEzQpZ1NAq1r9iAIiBppifWjwWSMwAa30MsoCwkhk440yDoY_mtf_e/exec" target="_blank" rel="noopener">
+        <div class="card-icon ic-teal">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-wrapper">
+            <span class="card-title">Ijin Pemakaian Ruangan ICI</span>
+            <span class="card-badge">Apps Script</span>
+          </div>
+          <div class="card-desc">Ajukan ijin penggunaan ruangan ICI dengan mudah melalui formulir resmi.</div>
         </div>
         <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
